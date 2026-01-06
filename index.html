@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MaligaiX Billing OS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon"><i class="bi bi-shop-window"></i></div>
+        <div>
+          <p class="brand-title">Muthu Maligai</p>
+          <p class="brand-sub">Billing OS</p>
+        </div>
+      </div>
+      <div class="user-mini" id="userMini">
+        <div class="avatar"><i class="bi bi-person-badge"></i></div>
+        <div>
+          <p class="user-name" id="userNameLabel">Guest</p>
+          <p class="user-role" id="userRoleLabel">Login required</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-link active" data-target="dashboard"><i class="bi bi-grid-1x2"></i>Dashboard</button>
+        <button class="nav-link" data-target="billing"><i class="bi bi-receipt"></i>Billing</button>
+        <button class="nav-link" data-target="products"><i class="bi bi-box-seam"></i>Products</button>
+        <button class="nav-link" data-target="customers"><i class="bi bi-people"></i>Customers</button>
+        <button class="nav-link" data-target="invoices"><i class="bi bi-clock-history"></i>Invoice History</button>
+        <button class="nav-link" data-target="reports"><i class="bi bi-graph-up"></i>Reports</button>
+        <button class="nav-link" data-target="settings"><i class="bi bi-gear"></i>Settings</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="pill-btn ghost" id="openLogin"><i class="bi bi-person-lock"></i>Login</button>
+        <button class="pill-btn primary" id="newInvoice"><i class="bi bi-plus-circle"></i>New Bill</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Tuesday • Real-time synced</p>
+          <h1>Premium Maligai & Supermarket Billing</h1>
+        </div>
+        <div class="top-actions">
+          <button class="pill-btn ghost" id="darkToggle"><i class="bi bi-moon-stars"></i></button>
+          <button class="pill-btn primary" data-target="billing"><i class="bi bi-receipt-cutoff"></i>Go to Billing</button>
+        </div>
+      </header>
+
+      <section class="page" id="dashboard" data-page>
+        <div class="grid stats">
+          <div class="stat-card">
+            <div class="stat-icon success"><i class="bi bi-receipt-cutoff"></i></div>
+            <div>
+              <p class="label">Today Bills</p>
+              <h3 id="statTodayBills">0</h3>
+            </div>
+            <span class="pill green">Live</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon info"><i class="bi bi-currency-rupee"></i></div>
+            <div>
+              <p class="label">Revenue</p>
+              <h3 id="statRevenue">₹0</h3>
+            </div>
+            <span class="pill blue">GST auto</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon warning"><i class="bi bi-box-seam"></i></div>
+            <div>
+              <p class="label">Low Stock</p>
+              <h3 id="statLowStock">0</h3>
+            </div>
+            <span class="pill yellow">Alerts</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="bi bi-people"></i></div>
+            <div>
+              <p class="label">Customers</p>
+              <h3 id="statCustomers">0</h3>
+            </div>
+            <span class="pill purple">Saved</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Quick Actions</p>
+              <h4>Start billing faster</h4>
+            </div>
+            <div class="chip">Tap to focus</div>
+          </div>
+          <div class="quick-actions">
+            <button class="quick-card" data-target="billing"><i class="bi bi-upc-scan"></i>Scan / Add by barcode</button>
+            <button class="quick-card" data-target="products"><i class="bi bi-pencil-square"></i>Update prices & stock</button>
+            <button class="quick-card" data-target="customers"><i class="bi bi-person-plus"></i>New customer</button>
+            <button class="quick-card" data-target="invoices"><i class="bi bi-cloud-arrow-down"></i>Download invoices</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="billing" data-page>
+        <div class="panel billing-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Smart Billing</p>
+              <h4>Search, scan, discount, GST</h4>
+            </div>
+            <div class="pill green" id="invoiceIdLabel">Invoice # —</div>
+          </div>
+          <div class="billing-grid">
+            <div class="bill-left">
+              <div class="search-bar">
+                <i class="bi bi-search"></i>
+                <input id="productSearch" type="text" placeholder="Search by name or barcode">
+                <button class="pill-btn primary" id="addByCode"><i class="bi bi-upc"></i>Add</button>
+              </div>
+              <div class="product-list" id="billingProductList"></div>
+            </div>
+            <div class="bill-right">
+              <div class="cart-head">
+                <h5>Cart / Items</h5>
+                <button class="pill-btn ghost" id="clearCartBtn"><i class="bi bi-trash"></i>Clear</button>
+              </div>
+              <div class="cart-items" id="cartItems"></div>
+              <div class="totals">
+                <div class="row">
+                  <span>Subtotal</span><span id="billSubtotal">₹0.00</span>
+                </div>
+                <div class="row">
+                  <span>GST (<span id="gstRateLabel">5</span>%)</span><span id="billGST">₹0.00</span>
+                </div>
+                <div class="row">
+                  <span>Discount</span>
+                  <div class="discount-box">
+                    <input type="number" id="discountValue" value="0" min="0">
+                    <select id="discountType">
+                      <option value="percent">%</option>
+                      <option value="amount">₹</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row grand">
+                  <span>Grand Total</span><span id="billTotal">₹0.00</span>
+                </div>
+              </div>
+              <div class="customer-inline">
+                <input type="text" id="custName" placeholder="Customer name">
+                <input type="tel" id="custPhone" placeholder="Phone">
+                <input type="text" id="custGST" placeholder="GST / Optional">
+              </div>
+              <div class="action-row">
+                <button class="pill-btn ghost" id="saveDraft"><i class="bi bi-save"></i>Save Draft</button>
+                <button class="pill-btn primary" id="generateInvoice"><i class="bi bi-printer"></i>Generate / Print</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="products" data-page>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Product Management</p>
+              <h4>Add, edit, delete with stock alerts</h4>
+            </div>
+            <button class="pill-btn primary" id="addProductBtn"><i class="bi bi-plus"></i>Add product</button>
+          </div>
+          <div class="table-head">
+            <input type="text" id="productFilter" placeholder="Search products">
+            <select id="categorySelect">
+              <option value="all">All categories</option>
+              <option value="vegetables">Vegetables</option>
+              <option value="maligai">Maligai</option>
+              
+            </select>
+          </div>
+          <div class="table" id="productTable"></div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="customers" data-page>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Customer Management</p>
+              <h4>Save customer & purchase history</h4>
+            </div>
+            <button class="pill-btn primary" id="addCustomerBtn"><i class="bi bi-person-plus"></i>Add</button>
+          </div>
+          <div class="table" id="customerTable"></div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="invoices" data-page>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Invoice History</p>
+              <h4>Print or download PDF anytime</h4>
+            </div>
+            <button class="pill-btn ghost" id="exportAll"><i class="bi bi-download"></i>Export CSV</button>
+          </div>
+          <div class="table" id="invoiceTable"></div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="reports" data-page>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Reports</p>
+              <h4>Real-time summary</h4>
+            </div>
+          </div>
+          <div class="grid stats" id="reportCards"></div>
+        </div>
+      </section>
+
+      <section class="page hidden" id="settings" data-page>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Settings</p>
+              <h4>Store identity & tax</h4>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <div class="form-field">
+              <label>Store Name</label>
+              <input type="text" id="settingStore" placeholder="Premium Maligai Hub">
+            </div>
+            <div class="form-field">
+              <label>Address</label>
+              <textarea id="settingAddress" rows="3" placeholder="Street, City, Pincode"></textarea>
+            </div>
+          <div class="action-row">
+            <button class="pill-btn ghost" id="resetData"><i class="bi bi-arrow-counterclockwise"></i>Reset sample data</button>
+            <button class="pill-btn primary" id="saveSettings"><i class="bi bi-save"></i>Save settings</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="loginModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h4>Secure Login</h4>
+        <button class="close" data-close>&times;</button>
+      </div>
+      <div class="form-field">
+        <label>Role</label>
+        <select id="loginRole">
+          <option value="admin">Admin</option>
+          <option value="staff">Staff</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="demo123">
+      </div>
+      <button class="pill-btn primary" id="loginSubmit">Login</button>
+      <p class="hint">Use demo123 to try Admin / Staff</p>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="productModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h4 id="productModalTitle">New Product</h4>
+        <button class="close" data-close>&times;</button>
+      </div>
+      <div class="grid two">
+        <div class="form-field">
+          <label>Name</label>
+          <input type="text" id="prodName">
+        </div>
+        <div class="form-field">
+          <label>Category</label>
+          <select id="prodCategory">
+            <option value="vegetables">Vegetables</option>
+            <option value="maligai">Maligai</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Price (₹)</label>
+          <input type="number" id="prodPrice" min="0" step="0.01">
+        </div>
+        <div class="form-field">
+          <label>Stock</label>
+          <input type="number" id="prodStock" min="0">
+        </div>
+        <div class="form-field">
+          <label>Unit</label>
+          <input type="text" id="prodUnit" placeholder="1kg / 1pc">
+        </div>
+        <div class="form-field">
+          <label>Barcode</label>
+          <input type="text" id="prodBarcode" placeholder="SKU / barcode">
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="pill-btn ghost" data-close>Cancel</button>
+        <button class="pill-btn primary" id="saveProduct">Save Product</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="customerModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h4 id="customerModalTitle">New Customer</h4>
+        <button class="close" data-close>&times;</button>
+      </div>
+      <div class="grid two">
+        <div class="form-field">
+          <label>Name</label>
+          <input type="text" id="custModalName">
+        </div>
+        <div class="form-field">
+          <label>Phone</label>
+          <input type="tel" id="custModalPhone">
+        </div>
+        <div class="form-field full">
+          <label>Email</label>
+          <input type="email" id="custModalEmail">
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="pill-btn ghost" data-close>Cancel</button>
+        <button class="pill-btn primary" id="saveCustomer">Save Customer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
